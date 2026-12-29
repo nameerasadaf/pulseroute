@@ -1,0 +1,27 @@
+{
+  "name": "PULSEROUTE Emergency & Care",
+  "short_name": "PULSEROUTE",
+  "description": "Offline-first emergency guidance, opt-in emergency card, and healthcare coordination. Call 112 for real emergencies.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#b91c1c",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Offline Emergency Mode",
+      "short_name": "Emergency",
+      "description": "Call 112, read offline instructions, view opt-in emergency card, and save unsent drafts.",
+      "url": "/emergency-offline",
+      "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    }
+  ]
+}
