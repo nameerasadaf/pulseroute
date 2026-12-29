@@ -1,0 +1,101 @@
+/*
+ * PULSEROUTE — Central Design Tokens (Phase 1.1)
+ * Accessible 9-domain functional colour system verified against WCAG 2.1 AA.
+ *
+ * Contrast rule:
+ * - Always use `--pr-*-text` for small body text (<=16px) on white, #F6F9FC,
+ *   or soft tinted backgrounds, and for white text on solid filled buttons.
+ * - Use `--pr-*-base` for icons, borders, accents, map pins, and large UI fills.
+ */
+
+:root {
+  /* Brand & Neutrals */
+  --pr-brand-navy: #0b1f3a;
+  --pr-brand-navy-deep: #071528;
+  --pr-brand-medical: #0f4c81;
+  --pr-bg-page: #f6f9fc;
+  --pr-bg-surface: #ffffff;
+  --pr-bg-muted: #f1f5f9;
+  --pr-border-subtle: #e2e8f0;
+  --pr-border-strong: #cbd5e1;
+  --pr-text-primary: #0b1f3a;
+  --pr-text-secondary: #475569;
+  --pr-text-muted: #64748b;
+
+  /* 9 Functional Healthcare Domain Tokens */
+  --pr-emergency-base: #c9433a;
+  --pr-emergency-text: #a8322a;
+  --pr-emergency-soft: #fdf2f1;
+  --pr-emergency-border: #f5ccc9;
+
+  --pr-route-base: #c77717;
+  --pr-route-text: #9a5a0f;
+  --pr-route-soft: #fef7ec;
+  --pr-route-border: #f2d6b3;
+
+  --pr-hospital-base: #147d72;
+  --pr-hospital-text: #10635a;
+  --pr-hospital-soft: #eaf7f5;
+  --pr-hospital-border: #b9e2dc;
+
+  --pr-capacity-base: #7547a8;
+  --pr-capacity-text: #5e3887;
+  --pr-capacity-soft: #f3eef9;
+  --pr-capacity-border: #d8c9eb;
+
+  --pr-doctor-base: #315ea8;
+  --pr-doctor-text: #274b87;
+  --pr-doctor-soft: #eef3fa;
+  --pr-doctor-border: #c7d6ee;
+
+  --pr-pharmacy-base: #47833b;
+  --pr-pharmacy-text: #3a6e30;
+  --pr-pharmacy-soft: #eff6ed;
+  --pr-pharmacy-border: #c5dec0;
+
+  --pr-afford-base: #997016;
+  --pr-afford-text: #856010;
+  --pr-afford-soft: #faf4e6;
+  --pr-afford-border: #e8d5a8;
+
+  --pr-records-base: #327fad;
+  --pr-records-text: #26668c;
+  --pr-records-soft: #edf5fa;
+  --pr-records-border: #c1dcf0;
+
+  --pr-family-base: #b04c88;
+  --pr-family-text: #8e3b6d;
+  --pr-family-soft: #f8eef4;
+  --pr-family-border: #e5c3d8;
+
+  /* Typography */
+  --pr-font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --pr-font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --pr-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --pr-text-xs-min: 0.6875rem; /* 11px hard floor for secondary tags */
+  --pr-text-sm-body: 0.875rem; /* 14px */
+  --pr-text-base: 1rem;        /* 16px */
+
+  /* Radii */
+  --pr-radius-sm: 0.5rem;
+  --pr-radius-md: 0.75rem;
+  --pr-radius-lg: 1rem;
+  --pr-radius-xl: 1.5rem;
+  --pr-radius-pill: 9999px;
+
+  /* Elevation */
+  --pr-shadow-soft: 0 1px 4px rgba(11, 31, 58, 0.06);
+  --pr-shadow-card: 0 2px 12px rgba(11, 31, 58, 0.05), 0 1px 3px rgba(11, 31, 58, 0.04);
+  --pr-shadow-hover: 0 10px 30px rgba(11, 31, 58, 0.09), 0 2px 8px rgba(11, 31, 58, 0.05);
+
+  /* Focus & Touch Targets */
+  --pr-focus-color: #147d72;
+  --pr-focus-width: 2.5px;
+  --pr-focus-offset: 2px;
+  --pr-touch-min: 44px;
+
+  /* Transitions */
+  --pr-transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
+  --pr-transition-base: 220ms cubic-bezier(0.2, 0, 0, 1);
+}

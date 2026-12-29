@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#b91c1c" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      try {
+        var m = localStorage.getItem('pulseroute_color_mode');
+        var d = m === 'dark' || ((m === 'system' || !m) && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var r = d ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-color-mode', r);
+        document.documentElement.style.colorScheme = r;
+      } catch (e) {}
+    </script>
+    <title>PULSEROUTE — Right Care. Right Hospital. Right Time.</title>
+    <meta
+      name="description"
+      content="Intelligent emergency healthcare coordination platform connecting patients to clinically suitable hospitals based on speciality, capacity, equipment, and travel time."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-surface text-navy-800 antialiased selection:bg-tealcare-soft selection:text-navy-900">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

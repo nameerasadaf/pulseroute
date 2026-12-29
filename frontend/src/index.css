@@ -1,0 +1,275 @@
+@import './styles/tokens.css';
+@import './styles/themes.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--pr-font-sans);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--pr-font-display);
+    letter-spacing: -0.02em;
+  }
+
+  /* Consistent, high-visibility keyboard focus ring across all interactive elements */
+  :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: var(--pr-focus-width) solid var(--pr-focus-color);
+    outline-offset: var(--pr-focus-offset);
+  }
+
+  /* Skip-to-main-content link (visible on keyboard focus) */
+  .skip-link {
+    position: fixed;
+    left: 0.75rem;
+    top: -4rem;
+    z-index: 2000;
+    border-radius: var(--pr-radius-md);
+    background-color: var(--pr-brand-navy);
+    color: #ffffff;
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    box-shadow: var(--pr-shadow-hover);
+    transition: top var(--pr-transition-fast);
+  }
+
+  .skip-link:focus {
+    top: 0.75rem;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-medical px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition-all duration-150 hover:bg-medical-hover active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 sm:min-h-[40px];
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-navy-800 shadow-soft transition-all duration-150 hover:border-slate-300 hover:bg-slate-50 active:scale-[0.99] sm:min-h-[40px];
+  }
+
+  .btn-emergency {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-domain-emergency px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition-all duration-150 hover:bg-domain-emergency-text active:scale-[0.99] sm:min-h-[40px];
+  }
+
+  .btn-teal {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-domain-hospital px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition-all duration-150 hover:bg-domain-hospital-text active:scale-[0.99] sm:min-h-[40px];
+  }
+
+  /* Domain solid button helpers (AA-safe text/background pairs using existing tokens only) */
+  .btn-route {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-domain-route-text px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition-all duration-150 hover:opacity-90 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 sm:min-h-[40px];
+  }
+
+  .btn-capacity {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-domain-capacity px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition-all duration-150 hover:bg-domain-capacity-text active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 sm:min-h-[40px];
+  }
+
+  .btn-doctor {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-domain-doctor px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition-all duration-150 hover:bg-domain-doctor-text active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 sm:min-h-[40px];
+  }
+
+  .btn-pharmacy {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-domain-pharmacy-text px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition-all duration-150 hover:opacity-90 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 sm:min-h-[40px];
+  }
+
+  .btn-afford {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-domain-afford-text px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition-all duration-150 hover:opacity-90 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 sm:min-h-[40px];
+  }
+
+  .btn-records {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-domain-records-text px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition-all duration-150 hover:opacity-90 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 sm:min-h-[40px];
+  }
+
+  .btn-family {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-domain-family px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition-all duration-150 hover:bg-domain-family-text active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 sm:min-h-[40px];
+  }
+
+  /* Soft domain outline buttons */
+  .btn-soft-emergency {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-domain-emergency-border bg-domain-emergency-soft px-4 py-2 text-sm font-semibold text-domain-emergency-text transition-all duration-150 hover:border-domain-emergency active:scale-[0.99] sm:min-h-[40px];
+  }
+
+  .btn-soft-route {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-domain-route-border bg-domain-route-soft px-4 py-2 text-sm font-semibold text-domain-route-text transition-all duration-150 hover:border-domain-route active:scale-[0.99] sm:min-h-[40px];
+  }
+
+  .btn-soft-hospital {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-domain-hospital-border bg-domain-hospital-soft px-4 py-2 text-sm font-semibold text-domain-hospital-text transition-all duration-150 hover:border-domain-hospital active:scale-[0.99] sm:min-h-[40px];
+  }
+
+  .btn-soft-capacity {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-domain-capacity-border bg-domain-capacity-soft px-4 py-2 text-sm font-semibold text-domain-capacity-text transition-all duration-150 hover:border-domain-capacity active:scale-[0.99] sm:min-h-[40px];
+  }
+
+  .btn-soft-doctor {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-domain-doctor-border bg-domain-doctor-soft px-4 py-2 text-sm font-semibold text-domain-doctor-text transition-all duration-150 hover:border-domain-doctor active:scale-[0.99] sm:min-h-[40px];
+  }
+
+  .btn-soft-pharmacy {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-domain-pharmacy-border bg-domain-pharmacy-soft px-4 py-2 text-sm font-semibold text-domain-pharmacy-text transition-all duration-150 hover:border-domain-pharmacy active:scale-[0.99] sm:min-h-[40px];
+  }
+
+  .btn-soft-afford {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-domain-afford-border bg-domain-afford-soft px-4 py-2 text-sm font-semibold text-domain-afford-text transition-all duration-150 hover:border-domain-afford active:scale-[0.99] sm:min-h-[40px];
+  }
+
+  .btn-soft-records {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-domain-records-border bg-domain-records-soft px-4 py-2 text-sm font-semibold text-domain-records-text transition-all duration-150 hover:border-domain-records active:scale-[0.99] sm:min-h-[40px];
+  }
+
+  .btn-soft-family {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-domain-family-border bg-domain-family-soft px-4 py-2 text-sm font-semibold text-domain-family-text transition-all duration-150 hover:border-domain-family active:scale-[0.99] sm:min-h-[40px];
+  }
+
+  .touch-target {
+    @apply inline-flex min-h-[44px] min-w-[44px] items-center justify-center sm:min-h-[38px] sm:min-w-[38px];
+  }
+
+  .card {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-card;
+  }
+
+  .card-hover {
+    @apply card transition-all duration-200 hover:border-slate-300 hover:shadow-card-hover;
+  }
+
+  .input-field {
+    @apply min-h-[44px] w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-navy-800 placeholder-slate-400 shadow-sm transition focus:border-medical focus:outline-none focus:ring-2 focus:ring-medical/25 sm:min-h-[40px];
+  }
+
+  .label-text {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+}
+
+@layer utilities {
+  /* Hide distracting native scrollbars on horizontal pill tabs while keeping touch, wheel & keyboard scrolling */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Leaflet map refinements */
+.leaflet-container {
+  font-family: var(--pr-font-sans);
+  z-index: 1;
+  border-radius: 1rem;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 0.9rem !important;
+  box-shadow: 0 12px 30px rgba(11, 31, 58, 0.16) !important;
+  border: 1px solid #e2e8f0;
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px !important;
+}
+
+.pr-pulse-ring {
+  animation: prPulse 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@keyframes prPulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.38s ease-out both;
+}
+
+/* Respect user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .pr-pulse-ring {
+    animation: none;
+    opacity: 0.3;
+  }
+
+  .animate-fade-up {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Batch 06 Accessibility Overrides */
+.pr-high-contrast {
+  filter: contrast(1.18);
+}
+.pr-reduced-motion *,
+.pr-reduced-motion *::before,
+.pr-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Batch 07B: Purposeful Route Transitions & Subtle Domain Polish */
+@keyframes prPageFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pr-page-enter {
+  animation: prPageFadeSlide 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pr-page-enter {
+    animation: none;
+  }
+}

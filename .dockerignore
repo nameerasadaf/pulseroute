@@ -1,0 +1,25 @@
+# Exclude secrets, local runtime data, certs, and heavy dev artifacts from Docker builds
+.git
+.github
+.backups
+.env
+.env.*
+backend/.env
+backend/.env.*
+frontend/.env
+frontend/.env.*
+*.crt
+*.pem
+*.key
+*.log
+node_modules
+frontend/node_modules
+frontend/dist
+.venv
+backend/.venv
+__pycache__
+.pytest_cache
+backend/data/
+docs/
+*.md
+!README.md
