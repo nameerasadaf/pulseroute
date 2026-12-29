@@ -8,11 +8,10 @@
   </p>
 
   <p>
-    <!-- Replace these placeholders once repository & demo URLs are live -->
-    <a href="https://YOUR-VERIFIED-DEMO-URL.example"><strong>Live Demo (Placeholder)</strong></a> ·
-    <a href="https://github.com/YOUR-USERNAME/pulseroute"><strong>Repository (Placeholder)</strong></a> ·
+    <a href="https://pulseroute-ashy.vercel.app"><strong>Live Demo (Vercel)</strong></a> ·
+    <a href="https://github.com/nameerasadaf/pulseroute"><strong>GitHub Repository</strong></a> ·
     <a href="docs/README.md"><strong>Documentation</strong></a> ·
-    <a href="#safe-demo-guide"><strong>Safe Demo Guide</strong></a>
+    <a href="#safe-demo-guide"><strong>Demo Access Guide</strong></a>
   </p>
 
   <p>
@@ -171,7 +170,7 @@ flowchart TB
 
 ### 1. Clone & Install Backend
 ```bash
-git clone https://github.com/YOUR-USERNAME/pulseroute.git
+git clone https://github.com/nameerasadaf/pulseroute.git
 cd pulseroute/backend
 python3 -m venv .venv
 source .venv/bin/activate
@@ -191,7 +190,16 @@ Copy `backend/.env.example` to `backend/.env` only if connecting PostgreSQL or a
 
 ## Safe Demo Guide
 
-Run the full connected synthetic showcase **without PostgreSQL or external API keys**:
+### Public Read-Only Showcase (`https://pulseroute-ashy.vercel.app`)
+1. Open **[`https://pulseroute-ashy.vercel.app`](https://pulseroute-ashy.vercel.app)** and click **Explore Demo** in the hero (routes to `/login#demo-roles`).
+2. On `/login`, the app calls `GET /api/health` and confirms `status: "ok"`, `public_demo_mode: true`, `read_only: true`, `demo_mode: true`, and `storage_backend: "json"`.
+3. Only after that backend confirmation do the **six compact role-selection cards** autofill the synthetic `@showcase.demo` email and password. Clicking a card **never** bypasses authentication or auto-submits — press **Sign In Securely** to run normal Argon2id verification, CSRF origin checks, rate limiting, and `HttpOnly` JWT cookie issuance.
+4. **Public read-only rules:** Browsing, role sign-in, hospital matching, ambulance estimates, and stateless assistant previews work. Writes, edits, file uploads, self-registration, live dispatch, and external SMS/WhatsApp/video are disabled (`403` guard). Do **not** enter real personal or medical details.
+
+> **Important:** The **Explore Demo** button and six-card autofill experience live in this branch and require redeploying to Vercel to appear on `https://pulseroute-ashy.vercel.app`. Automated live browser verification of the deployed URL is currently pending Chrome remote-debugging availability.
+
+### Full Interactive Local Showcase (No PostgreSQL or External Keys)
+Run the full connected synthetic showcase locally when you want interactive writes (accept/reject requests, simulated moving GPS, consent toggles, and QR generation):
 
 ```bash
 # 1. Generate isolated showcase dataset (writes only inside backend/data/demo_showcase/)
@@ -209,17 +217,17 @@ STORAGE_BACKEND=json DEMO_MODE=true \
 cd frontend && npm run dev
 ```
 
-Open **`http://localhost:5173`** *(API docs: `http://localhost:8000/docs`)*.
+Open **`http://localhost:5173`** *(API docs: `http://localhost:8000/docs`)*. In local writable JSON dev mode (`public_demo_mode: false`), the login role cards prefill **email only** and require entering the password manually. In PostgreSQL mode (`storage_backend: "postgres"`), all demo role cards are hidden.
 
 ### Synthetic Showcase Accounts (`@showcase.demo`)
-| Role | Email | Password | Portal |
-|---|---|---|---|
-| Patient | `meera@showcase.demo` | `MeeraDemo!2026` | `/patient` |
-| Consented Family | `arjun@showcase.demo` | `ArjunDemo!2026` | `/family` |
-| Hospital Admin | `hospital@showcase.demo` | `HospDemo!2026` | `/hospital-portal` |
-| Ambulance Operator | `operator@showcase.demo` | `OpDemo!2026` | `/ambulance` |
-| Doctor | `doctor@showcase.demo` | `DocDemo!2026` | `/doctors` |
-| Platform Admin | `admin@showcase.demo` | `AdminDemo!2026` | `/admin` |
+| Role | Persona | Email | Password | Portal |
+|---|---|---|---|---|
+| Patient | Meera Nair | `meera@showcase.demo` | `MeeraDemo!2026` | `/patient` |
+| Consented Family | Arjun Nair | `arjun@showcase.demo` | `ArjunDemo!2026` | `/family` |
+| Hospital Admin | Apollo Jubilee Hills | `hospital@showcase.demo` | `HospDemo!2026` | `/hospital-portal` |
+| Ambulance Operator | Demo EMS Fleet | `operator@showcase.demo` | `OpDemo!2026` | `/ambulance` |
+| Doctor | Dr. Kavya Reddy | `doctor@showcase.demo` | `DocDemo!2026` | `/doctors` |
+| Platform Admin | System Overview | `admin@showcase.demo` | `AdminDemo!2026` | `/admin` |
 
 ### Quick 4-Step Walkthrough *(Use separate incognito windows for parallel roles)*
 1. **Hospital Accept/Reject:** Sign in as `hospital@showcase.demo` → `/hospital-portal`. Confirm empty reject reason is blocked, then accept `REQ-DEMO-LIVE-02`.
@@ -242,7 +250,8 @@ Open **`http://localhost:5173`** *(API docs: `http://localhost:8000/docs`)*.
 | **Meta WhatsApp Cloud API** | Mocked HTTP + HMAC-SHA256 webhook test: consent gate, zero-PHI check, `wamid` confirmation, `sent → delivered → read`, fail-closed `503`/`403` | **PASS** |
 | **Database Foundation** | Alembic single head `0017`, `py_compile`, rolled-back live test ready (`tests/test_public_qr_rpc_live.py`); prior live suite passed `23/23` at rev `0013` | **PASS (local)** |
 | **Frontend Polish & Integrity** | `0` broken routes, `0` duplicate `(Simulated)` labels, `themes.css` braces `135/135`, `19/19` core files compiled via `esbuild` (`0` warnings) | **PASS** |
-| **Security & Git History Audit** | Working tree (89 tracked, 119 untracked) + full `git log -p --all` secret scan | **0 real secrets** |
+| **Launch Prep Checks (this branch)** | `node frontend/tests/requestStatus.test.mjs` (`25/25`), `node --check frontend/public/sw.js`, `python3 -m py_compile` (`api/index.py`, `backend/main.py`, `backend/security.py`, `build_demo_showcase.py`), `vercel.json` valid JSON, 6-card credential/route/gate parity script | **PASS** |
+| **Security & Git History Audit** | 216 tracked files + modified working-tree files secret scan (excluding `.env.local` and `.vercel`) | **PASS (0 real secrets)** |
 
 ---
 
@@ -267,20 +276,28 @@ Open **`http://localhost:5173`** *(API docs: `http://localhost:8000/docs`)*.
 
 PULSEROUTE ships configured for a **single same-origin Vercel deployment** (`vercel.json` + `api/index.py` + lean root `requirements.txt` + Vite static output in `frontend/dist`) — zero cross-origin cookie issues, zero paid services, zero database required.
 
-1. Push the sanitized snapshot (`/tmp/pulseroute-v1.0-snapshot`) to a GitHub repository.
-2. In Vercel Dashboard → **Add New → Project** → import that repository using these exact settings:
-   - **Framework Preset:** `Other` *(uses `vercel.json`)*
-   - **Root Directory:** `.` *(repository root)*
-   - **Build Command:** `cd frontend && npm ci --no-audit --no-fund && VITE_API_URL="" npm run build` *(set in `vercel.json`)*
-   - **Output Directory:** `frontend/dist` *(set in `vercel.json`)*
+**Actual `vercel.json` configuration used:**
+- `framework`: `null` and `installCommand`: `""` (skips root auto-install)
+- `buildCommand`: `cd frontend && npm ci --no-audit --no-fund && VITE_API_URL="" npm run build`
+- `outputDirectory`: `frontend/dist`
+- `functions["api/index.py"]`: `maxDuration: 30`, excludes `{frontend/**,docs/**,backend/tests/**,backend/alembic/**,backend/db/**,backend/data/**,.backups/**}`
+- `headers`: `/sw.js` → `Cache-Control: no-cache`; `/emergency-pass/(.*)` → `Cache-Control: no-store, private`, `Referrer-Policy: no-referrer`
+- `rewrites`: `/api/(.*)` → `/api`; SPA fallback `/((?!api(?:/|$)|assets/|sw\.js|manifest\.webmanifest|icon\.svg).*)` → `/index.html`
+
+**Deployment steps:**
+1. Push your reviewed commit to **[`https://github.com/nameerasadaf/pulseroute`](https://github.com/nameerasadaf/pulseroute)** (`main` branch). Do **not** commit `.env.local` or `.vercel`.
+2. In Vercel Dashboard → **Add New → Project** → import `nameerasadaf/pulseroute` with **Root Directory** set to `.` (repository root). Leave Framework/Install/Build/Output overrides empty so `vercel.json` controls the build.
 3. Add required Environment Variable in Vercel Project Settings (Production & Preview):
    - `JWT_SECRET_KEY` — strong random string (≥ 32 chars): `python3 -c "import secrets; print(secrets.token_urlsafe(48))"`
-   - Optional: `VITE_PUBLIC_APP_URL` = your deployed HTTPS URL (no trailing slash) for phone-scannable QR codes.
-   - Do **not** add `DATABASE_URL` or `WHATSAPP_ACCESS_TOKEN` (`api/index.py` hard-locks `PUBLIC_DEMO_MODE=true`, `STORAGE_BACKEND=json`, `ALLOW_DEMO_RESET=false`, and `WHATSAPP_ENABLED=false`).
-4. Deploy, then verify:
-   - `GET /api/health` → `"public_demo_mode": true, "read_only": true, "storage_backend": "json", "whatsapp_enabled": false`
+   - Optional: `VITE_PUBLIC_APP_URL` = `https://pulseroute-ashy.vercel.app` (no trailing slash) for phone-scannable QR codes.
+   - Do **not** add `DATABASE_URL` or `WHATSAPP_ACCESS_TOKEN` (`api/index.py` hard-locks `PUBLIC_DEMO_MODE=true`, `STORAGE_BACKEND=json`, `DEMO_MODE=true`, `ALLOW_DEMO_RESET=false`, and `WHATSAPP_ENABLED=false`, and explicitly pops PostgreSQL/WhatsApp secrets before importing `main`).
+4. Deploy (or push to `main` to trigger auto-redeploy), then verify:
+   - `GET https://pulseroute-ashy.vercel.app/api/health` → `"status": "ok", "public_demo_mode": true, "read_only": true, "demo_mode": true, "storage_backend": "json", "whatsapp_enabled": false`
+   - Homepage shows **Explore Demo** CTA and synthetic-data-only read-only warning.
+   - `/login#demo-roles` displays all 6 compact role cards, autofills synthetic showcase credentials only after `/api/health` confirms public read-only mode, and signs in normally into each populated dashboard (`/patient`, `/family`, `/hospital-portal`, `/ambulance`, `/doctors`, `/admin`).
    - Deep links (`/emergency`, `/emergency-offline`, `/emergency-pass/<token>`, `/care`, `/family`) load without `404`.
    - `/sw.js` returns `Cache-Control: no-cache`, `/manifest.webmanifest` and `/icon.svg` return `200`.
+   - Mobile viewport (`390×844`) navigation drawer works cleanly without horizontal overflow.
 
 > **Serverless Session Note:** On Vercel serverless functions (without Redis/Upstash/PostgreSQL), `HttpOnly` JWT tokens verify across all instances via the shared `JWT_SECRET_KEY`, and logout immediately clears the browser cookie. Server-side `jti` revocation in `/tmp` is per-instance (mitigated by strict read-only mode and 30-minute token expiry). For production multi-user interactive mode, deploy with PostgreSQL + shared session/rate-limit storage.
 

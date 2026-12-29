@@ -9,7 +9,9 @@ import {
   HeartPulse,
   IndianRupee,
   Pill,
+  PlayCircle,
   QrCode,
+  ShieldAlert,
   ShieldCheck,
   Stethoscope,
   Users,
@@ -32,6 +34,7 @@ const DOMAIN_EXPLORER = [
 export default function LandingPage() {
   const { store } = useApp();
   const isPostgres = store?.meta?.storage_backend === 'postgres';
+  const isPublicReadOnly = store?.meta?.public_demo_mode === true && store?.meta?.read_only === true;
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 space-y-14">
       {/* HERO: Centered around Two Clear Journeys */}
@@ -42,6 +45,8 @@ export default function LandingPage() {
               label={
                 isPostgres
                   ? 'External Messaging & Video Not Connected'
+                  : isPublicReadOnly
+                  ? 'Public Read-Only Showcase · Synthetic Data Only'
                   : 'Simulated Healthcare Demo'
               }
             />
@@ -52,6 +57,28 @@ export default function LandingPage() {
           <p className="text-sm text-[var(--pr-theme-muted)] sm:text-base">
             Calm, transparent healthcare coordination across India — choose urgent emergency assistance or everyday care below.
           </p>
+          {!isPostgres && (
+            <div className="flex flex-col items-center gap-2.5 pt-2">
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <Link
+                  to="/login#demo-roles"
+                  className="btn-primary px-6 py-3 text-sm font-bold shadow-md hover:-translate-y-0.5 hover:shadow-lg"
+                >
+                  <PlayCircle className="h-4 w-4" aria-hidden="true" />
+                  Explore Demo
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+              <p className="inline-flex max-w-2xl items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3.5 py-1 text-[11px] font-medium text-amber-900">
+                <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-amber-700" aria-hidden="true" />
+                <span>
+                  {isPublicReadOnly
+                    ? 'Synthetic data only · Read-only public showcase (edits, uploads & live dispatch disabled) · Do not enter real medical details.'
+                    : 'Synthetic data only · Hospital capacity, routing & dispatch are simulated · Call 112 for real emergencies.'}
+                </span>
+              </p>
+            </div>
+          )}
         </div>
 
         <div className="grid gap-6 lg:grid-cols-2">
